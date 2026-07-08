@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f7f7;
+  --foreground: #171717;
+  --paper-line: rgba(23, 23, 23, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), transparent 28rem),
+    var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.primary-button,
+.secondary-button,
+.text-button,
+.start-button {
+  align-items: center;
+  border-radius: 8px;
+  display: inline-flex;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 2.75rem;
+  padding: 0.7rem 1rem;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.primary-button {
+  background: #171717;
+  color: #ffffff;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: #2f2f2f;
+}
+
+.secondary-button {
+  background: #ffffff;
+  border: 1px solid rgba(23, 23, 23, 0.14);
+  color: #171717;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: #eeeeee;
+}
+
+.text-button {
+  color: #525252;
+  min-height: auto;
+  padding: 0.45rem 0.65rem;
+}
+
+.text-button:hover:not(:disabled) {
+  background: rgba(23, 23, 23, 0.06);
+  color: #171717;
+}
+
+.start-button {
+  background: #171717;
+  box-shadow: 0 18px 40px rgba(23, 23, 23, 0.18);
+  color: #ffffff;
+  min-height: 3.4rem;
+  padding-inline: 1.4rem;
+}
+
+.start-button:hover {
+  transform: translateY(-2px);
+}
+
+.segmented-button {
+  border-radius: 6px;
+  color: #525252;
+  padding: 0.55rem 0.85rem;
+}
+
+.segmented-button.is-active {
+  background: #171717;
+  color: #ffffff;
+}
+
+.paper-shell {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 22px 60px rgba(23, 23, 23, 0.09);
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.paper-lines {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 34px,
+    var(--paper-line) 35px,
+    transparent 36px
+  );
+  background-size: 100% 36px;
+}
+
+.handwriting-display {
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}
+
+.animate-ink {
+  animation: ink-in 220ms ease both;
+}
+
+@keyframes ink-in {
+  from {
+    filter: blur(2px);
+    opacity: 0;
+    transform: translateY(2px);
+  }
+
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-wave {
+  animation: wave 700ms ease-in-out infinite alternate;
+}
+
+@keyframes wave {
+  from {
+    transform: scaleY(0.45);
+  }
+
+  to {
+    transform: scaleY(1.1);
+  }
+}
+
+.envelope-flap {
+  background: linear-gradient(135deg, transparent 50%, #e7e7e7 50%),
+    linear-gradient(225deg, transparent 50%, #f3f3f3 50%);
+  background-position:
+    left top,
+    right top;
+  background-repeat: no-repeat;
+  background-size: 50% 100%;
+}
+
+.envelope-pocket {
+  background: linear-gradient(35deg, #f8f8f8 49%, transparent 50%),
+    linear-gradient(-35deg, #eeeeee 49%, transparent 50%);
+}
+
+.envelope-static {
+  background:
+    linear-gradient(35deg, #f8f8f8 49%, transparent 50%),
+    linear-gradient(-35deg, #eeeeee 49%, transparent 50%),
+    #ffffff;
+}
+
+.wall-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.envelope-card {
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid rgba(23, 23, 23, 0.12);
+  border-radius: 8px;
+  box-shadow: 0 14px 32px rgba(23, 23, 23, 0.08);
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  min-height: 10rem;
+  padding: 1.25rem;
+  position: relative;
+  text-align: center;
+}
+
+.pin {
+  background: #171717;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(23, 23, 23, 0.2);
+  height: 0.7rem;
+  left: 50%;
+  position: absolute;
+  top: 0.6rem;
+  transform: translateX(-50%);
+  width: 0.7rem;
+}
+
+.envelope-mini {
+  background:
+    linear-gradient(35deg, #f8f8f8 49%, transparent 50%),
+    linear-gradient(-35deg, #eeeeee 49%, transparent 50%),
+    #ffffff;
+  border: 1px solid rgba(23, 23, 23, 0.14);
+  border-radius: 6px;
+  display: block;
+  height: 4.3rem;
+  margin-top: 1rem;
+  width: 6.6rem;
+}
